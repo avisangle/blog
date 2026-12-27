@@ -8,7 +8,12 @@ function initThemeToggle() {
   const htmlElement = document.documentElement;
   
   // Check for saved theme preference or default to 'light'
-  const currentTheme = localStorage.getItem('theme') || 'light';
+  // localStorage access throws when the browser blocks site data
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem('theme');
+  } catch (e) {}
+  const currentTheme = savedTheme || 'light';
   htmlElement.setAttribute('data-theme', currentTheme);
   updateThemeIcon(currentTheme);
   
@@ -16,8 +21,10 @@ function initThemeToggle() {
     themeToggle.addEventListener('click', () => {
       const newTheme = htmlElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       htmlElement.setAttribute('data-theme', newTheme);
-      localStorage.setItem('theme', newTheme);
       updateThemeIcon(newTheme);
+      try {
+        localStorage.setItem('theme', newTheme);
+      } catch (e) {}
     });
   }
 }

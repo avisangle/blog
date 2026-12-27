@@ -17,6 +17,7 @@
   --bg-secondary: #FFFFFF;      /* Pure white */
   --shadow: rgba(0, 0, 0, 0.1); /* Subtle shadows */
   --shadow-hover: rgba(0, 0, 0, 0.15);
+  --border: rgba(0, 0, 0, 0.1);
   
   /* Typography */
   --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -56,6 +57,7 @@
   --bg-secondary: #2E2E2E;      /* Lighter dark */
   --shadow: rgba(0, 0, 0, 0.3); /* Deeper shadows */
   --shadow-hover: rgba(0, 0, 0, 0.5);
+  --border: rgba(255, 255, 255, 0.1);
 }
 
 /* ========================================
